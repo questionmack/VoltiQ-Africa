@@ -1,468 +1,625 @@
-<!doctype html><html lang="en"><head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VoltIQ Africa — Smart Grid Intelligence for Nigerian DisCos</title>
-<meta name="description" content="VoltIQ Africa helps Nigerian Distribution Companies recover revenue lost to electricity theft and prove NERC Band A compliance — from data they already have, with nothing installed.">
-<link rel="canonical" href="https://voltiq.africa/">
-<meta name="robots" content="index,follow">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://voltiq.africa/">
-<meta property="og:title" content="VoltIQ Africa — Smart Grid Intelligence for Nigerian DisCos">
-<meta property="og:description" content="Recover revenue lost to electricity theft and prove NERC Band A compliance — from data you already have, nothing installed.">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="VoltIQ Africa — Smart Grid Intelligence for Nigerian DisCos">
-<meta name="twitter:description" content="Recover revenue lost to electricity theft and prove NERC Band A compliance.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg:#060f18;--bg2:#0a1a28;--panel:#0b1d2c;--line:#163247;
-    --cyan:#2fd4ee;--cyan2:#19b6d8;--cyandim:#12647a;--orange:#F2792B;--orange2:#f7a76a;--green:#2fcf86;
-    --text:#d8e6ef;--muted:#7d97a8;--faint:#5c7688;
-    --disp:'Chakra Petch',-apple-system,"Helvetica Neue",Arial,sans-serif;
-    --body:'Inter',-apple-system,"Helvetica Neue",Arial,sans-serif;
-    --mono:'JetBrains Mono',ui-monospace,monospace;
-  }
-  *{box-sizing:border-box;} html{scroll-behavior:smooth;}
-  body{margin:0;font-family:var(--body);color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:hidden;}
-  a{text-decoration:none;color:inherit;}
-  .wrap{max-width:1160px;margin:0 auto;padding:0 24px;}
-  ::selection{background:var(--cyan);color:#041018;}
-  /* nav */
-  nav{position:sticky;top:0;z-index:50;background:rgba(6,15,24,.8);backdrop-filter:blur(12px);border-bottom:1px solid #112638;}
-  nav .in{max-width:1160px;margin:0 auto;padding:13px 24px;display:flex;align-items:center;gap:22px;}
-  .brand{display:flex;align-items:center;gap:10px;}
-  .brand svg{width:31px;height:31px;filter:drop-shadow(0 0 8px rgba(47,212,238,.5));}
-  .brand b{font-family:var(--disp);font-weight:700;letter-spacing:2px;font-size:16px;color:#eaf6fb;}
-  .brand b .c{color:var(--cyan);} .brand b .o{color:var(--orange);}
-  nav .links{margin-left:auto;display:flex;gap:26px;align-items:center;}
-  nav .links a{color:#9fb6c6;font-size:13px;font-weight:500;letter-spacing:.3px;}
-  nav .links a:hover{color:var(--cyan);}
-  nav .login{font-family:var(--disp);letter-spacing:1px;text-transform:uppercase;font-size:11.5px;border:1px solid var(--cyandim);border-radius:7px;padding:8px 15px;color:var(--cyan) !important;box-shadow:inset 0 0 12px rgba(47,212,238,.12);}
-  nav .login:hover{border-color:var(--cyan);box-shadow:inset 0 0 16px rgba(47,212,238,.25),0 0 18px rgba(47,212,238,.25);}
-  @media(max-width:780px){nav .links a:not(.login){display:none;}}
-  /* hero */
-  .hero{position:relative;overflow:hidden;background:var(--bg);}
-  .aurora{position:absolute;border-radius:50%;filter:blur(100px);z-index:0;}
-  .aurora.a{width:640px;height:640px;background:#0e5f78;opacity:.55;top:-240px;right:-120px;animation:drift 12s ease-in-out infinite;}
-  .aurora.b{width:460px;height:460px;background:var(--orange);opacity:.14;top:40px;right:200px;animation:drift 15s ease-in-out infinite 1s;}
-  .aurora.c{width:500px;height:500px;background:#0c3a4c;opacity:.6;bottom:-220px;left:-140px;}
-  @keyframes drift{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(-26px,20px) scale(1.12);}}
-  .circuit{position:absolute;inset:0;z-index:0;opacity:.5;
-    background-image:linear-gradient(rgba(47,212,238,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(47,212,238,.07) 1px,transparent 1px);
-    background-size:46px 46px;mask-image:radial-gradient(1100px 560px at 58% 6%,#000,transparent 80%);}
-  .hero .in{position:relative;z-index:2;max-width:1160px;margin:0 auto;padding:66px 24px 88px;display:grid;grid-template-columns:1.05fr .95fr;gap:46px;align-items:center;}
-  @media(max-width:920px){.hero .in{grid-template-columns:1fr;gap:38px;padding-bottom:64px;}}
-  .eyebrow{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--cyan);background:rgba(47,212,238,.07);border:1px solid var(--cyandim);border-radius:6px;padding:7px 14px;margin-bottom:22px;}
-  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(47,207,134,.6);animation:blink 2s infinite;}
-  @keyframes blink{0%{box-shadow:0 0 0 0 rgba(47,207,134,.55);}70%{box-shadow:0 0 0 7px rgba(47,207,134,0);}100%{box-shadow:0 0 0 0 rgba(47,207,134,0);}}
-  h1{font-family:var(--disp);font-weight:700;font-size:45px;line-height:1.08;margin:0 0 18px;color:#eef7fb;letter-spacing:.3px;}
-  h1 .c{color:var(--cyan);text-shadow:0 0 26px rgba(47,212,238,.5);}
-  .sub{font-size:17px;color:#a7bccb;line-height:1.56;max-width:560px;margin:0 0 28px;}
-  .cta{display:flex;gap:12px;flex-wrap:wrap;}
-  .btn{display:inline-flex;align-items:center;gap:9px;border-radius:9px;padding:14px 24px;font-weight:700;font-size:13px;font-family:var(--disp);letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:.16s;}
-  .btn.primary{background:linear-gradient(180deg,#36dcf4,#17aecf);color:#042029;box-shadow:0 0 24px -4px rgba(47,212,238,.55);}
-  .btn.primary:hover{transform:translateY(-2px);box-shadow:0 0 32px -2px rgba(47,212,238,.75);}
-  .btn.ghost{background:transparent;border:1px solid #294c63;color:#cfe3ee;}
-  .btn.ghost:hover{border-color:var(--orange);color:#fff;box-shadow:0 0 18px -4px rgba(242,121,43,.5);}
-  .mini{display:flex;gap:20px;flex-wrap:wrap;margin-top:34px;color:#6f899c;font-family:var(--mono);font-size:11.5px;letter-spacing:.3px;}
-  .mini b{color:var(--cyan);}
-  /* hud panel / dashboard mock */
-  .mock{position:relative;}
-  .hud{position:relative;background:linear-gradient(165deg,#0b2131,#081826);border:1px solid #1c4157;border-radius:14px;padding:18px;box-shadow:0 40px 90px -34px #000,inset 0 0 40px rgba(47,212,238,.05);animation:floaty 7s ease-in-out infinite;}
-  @keyframes floaty{0%,100%{transform:translateY(0);}50%{transform:translateY(-12px);}}
-  .hud::before,.hud::after{content:"";position:absolute;width:16px;height:16px;border:2px solid var(--cyan);opacity:.8;}
-  .hud::before{top:-1px;left:-1px;border-right:none;border-bottom:none;border-radius:4px 0 0 0;}
-  .hud::after{bottom:-1px;right:-1px;border-left:none;border-top:none;border-radius:0 0 4px 0;}
-  .hcorner{position:absolute;width:16px;height:16px;border:2px solid var(--cyan);opacity:.8;}
-  .hcorner.tr{top:-1px;right:-1px;border-left:none;border-bottom:none;border-radius:0 4px 0 0;}
-  .hcorner.bl{bottom:-1px;left:-1px;border-right:none;border-top:none;border-radius:0 0 0 4px;}
-  .scan{position:absolute;left:8px;right:8px;height:2px;background:linear-gradient(90deg,transparent,rgba(47,212,238,.6),transparent);top:0;border-radius:2px;animation:scan 4.5s linear infinite;z-index:3;}
-  @keyframes scan{0%{top:10px;opacity:0;}10%{opacity:1;}90%{opacity:1;}100%{top:96%;opacity:0;}}
-  .htop{display:flex;align-items:center;gap:7px;margin-bottom:14px;}
-  .htop .d{width:8px;height:8px;border-radius:50%;background:#294c63;}
-  .htop .d.c{background:var(--cyan);box-shadow:0 0 8px var(--cyan);} .htop .d.o{background:var(--orange);}
-  .htop span{margin-left:auto;font-family:var(--mono);font-size:10px;color:#5f84997;color:#6f93a8;letter-spacing:1px;}
-  .pbody{display:grid;grid-template-columns:130px 1fr;gap:11px;}
-  .cell{background:#07192699;background:rgba(5,20,31,.7);border:1px solid #163a50;border-radius:11px;}
-  .gaugebox{padding:14px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;}
-  .gaugebox svg{width:94px;height:94px;}
-  .gaugebox .gl{font-family:var(--mono);font-size:8px;color:#6f93a8;text-transform:uppercase;letter-spacing:.5px;margin-top:7px;text-align:center;}
-  .tiles{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
-  .t{padding:9px 11px;}
-  .t .v{font-family:var(--disp);font-weight:700;font-size:18px;color:#fff;}
-  .t .v.ok{color:var(--green);} .t .v.bad{color:#ff7a66;} .t .v.cy{color:var(--cyan);}
-  .t .l{font-family:var(--mono);font-size:7.5px;color:#6f93a8;text-transform:uppercase;letter-spacing:.4px;margin-top:3px;}
-  .bars{margin-top:11px;padding:13px 15px;}
-  .bars .bt{font-family:var(--mono);font-size:8.5px;color:#6f93a8;text-transform:uppercase;letter-spacing:.6px;margin-bottom:10px;display:flex;justify-content:space-between;}
-  .bars .bt b{color:var(--orange);}
-  .barrow{display:flex;align-items:center;gap:8px;margin-bottom:7px;}
-  .barrow .nm{font-family:var(--mono);font-size:8.5px;color:#8fabbd;width:54px;}
-  .bar{height:7px;border-radius:4px;background:linear-gradient(90deg,var(--orange),var(--orange2));transform-origin:left;animation:grow 1.3s cubic-bezier(.2,.8,.2,1) both;box-shadow:0 0 10px -2px rgba(242,121,43,.6);}
-  @keyframes grow{from{transform:scaleX(0);}to{transform:scaleX(1);}}
-  .float{position:absolute;background:rgba(9,27,41,.92);backdrop-filter:blur(6px);border:1px solid #1f4660;border-radius:12px;box-shadow:0 20px 44px -16px #000,0 0 22px -8px rgba(47,212,238,.3);padding:10px 14px;display:flex;align-items:center;gap:10px;animation:floaty 6s ease-in-out infinite;}
-  .float .ring{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;color:#042029;font-weight:800;}
-  .float .ft{font-family:var(--disp);font-weight:700;font-size:13.5px;color:#eaf6fb;line-height:1;}
-  .float .fl{font-family:var(--mono);font-size:8.5px;color:#7d97a8;margin-top:3px;letter-spacing:.2px;}
-  .float.one{top:-46px;left:-30px;animation-delay:.4s;}
-  .float.two{bottom:-18px;right:-20px;animation-delay:1.3s;}
-  @media(max-width:460px){.float{display:none;}}
-  /* strip */
-  .strip{background:#081623;border-top:1px solid #112638;border-bottom:1px solid #112638;}
-  .strip .in{max-width:1160px;margin:0 auto;padding:22px 24px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
-  @media(max-width:700px){.strip .in{grid-template-columns:1fr 1fr;gap:20px;}}
-  .stat{text-align:center;position:relative;} .stat:not(:last-child)::after{content:"";position:absolute;right:-9px;top:14%;height:72%;width:1px;background:#15303f;}
-  @media(max-width:700px){.stat::after{display:none;}}
-  .stat .v{font-family:var(--disp);font-weight:700;font-size:26px;color:#eaf6fb;} .stat .v .c{color:var(--cyan);} .stat .v .o{color:var(--orange);}
-  .stat .l{font-family:var(--mono);font-size:10px;color:#6f8a9c;margin-top:4px;letter-spacing:.3px;text-transform:uppercase;}
-  /* sections */
-  section{padding:78px 0;position:relative;}
-  .sec-alt{background:var(--bg2);border-top:1px solid #0e2232;border-bottom:1px solid #0e2232;}
-  .kick{font-family:var(--mono);font-size:11.5px;letter-spacing:2px;text-transform:uppercase;color:var(--cyan);margin-bottom:12px;display:flex;align-items:center;gap:10px;}
-  .kick::before{content:"";width:22px;height:1px;background:var(--cyan);display:inline-block;}
-  h2{font-family:var(--disp);font-weight:700;font-size:31px;color:#eef7fb;margin:0 0 14px;line-height:1.16;letter-spacing:.3px;}
-  .lead{font-size:16px;color:var(--muted);line-height:1.62;max-width:720px;}
-  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:38px;}
-  @media(max-width:820px){.grid3{grid-template-columns:1fr;}}
-  .card{position:relative;background:linear-gradient(165deg,#0b1f2e,#081826);border:1px solid #16344a;border-radius:16px;padding:26px 24px;overflow:hidden;transition:.18s;}
-  .card:hover{transform:translateY(-4px);border-color:var(--cyandim);box-shadow:0 26px 50px -30px #000,0 0 26px -10px rgba(47,212,238,.35);}
-  .card::after{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--cyan),transparent 70%);}
-  .card .hcorner{width:13px;height:13px;opacity:.55;}
-  .card .ic{width:50px;height:50px;border-radius:13px;display:flex;align-items:center;justify-content:center;margin-bottom:18px;border:1px solid;}
-  .card .ic.c1{color:var(--cyan);border-color:#1c5568;background:rgba(47,212,238,.08);box-shadow:0 0 20px -6px rgba(47,212,238,.4);}
-  .card .ic.c2{color:var(--orange);border-color:#5c3a20;background:rgba(242,121,43,.09);box-shadow:0 0 20px -6px rgba(242,121,43,.35);}
-  .card .ic.c3{color:var(--green);border-color:#1d5540;background:rgba(47,207,134,.08);box-shadow:0 0 20px -6px rgba(47,207,134,.3);}
-  .card .ic svg{width:25px;height:25px;}
-  .card h3{font-family:var(--disp);font-size:19px;color:#eaf6fb;margin:0 0 9px;letter-spacing:.3px;}
-  .card p{font-size:14px;color:var(--muted);line-height:1.58;margin:0;}
-  .tagnew{display:inline-flex;align-items:center;gap:6px;margin-top:13px;font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--green);}
-  .tagnew::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 7px var(--green);}
-  .why{display:grid;grid-template-columns:1fr 1fr;gap:18px 34px;margin-top:34px;}
-  @media(max-width:720px){.why{grid-template-columns:1fr;}}
-  .why .row{display:flex;gap:14px;}
-  .why .chk{flex:none;width:30px;height:30px;border-radius:8px;background:rgba(47,212,238,.1);border:1px solid #1c5568;color:var(--cyan);display:flex;align-items:center;justify-content:center;font-weight:800;box-shadow:0 0 16px -5px rgba(47,212,238,.45);}
-  .why h4{font-family:var(--disp);font-size:16px;color:#eaf6fb;margin:0 0 4px;letter-spacing:.2px;}
-  .why p{font-size:14px;color:var(--muted);line-height:1.52;margin:0;}
-  /* band */
-  .band{position:relative;overflow:hidden;background:linear-gradient(160deg,#0a2030,#081826);border:1px solid #1a3b52;border-radius:22px;padding:56px 44px;text-align:center;}
-  .band .g1{position:absolute;width:460px;height:300px;border-radius:50%;background:var(--cyan);filter:blur(120px);opacity:.2;top:-120px;left:50%;transform:translateX(-50%);}
-  .band .g2{position:absolute;width:300px;height:220px;border-radius:50%;background:var(--orange);filter:blur(110px);opacity:.16;bottom:-120px;right:10%;}
-  .band .hcorner{width:18px;height:18px;}
-  .band h2{position:relative;z-index:2;font-size:30px;}
-  .band p{color:#a7bccb;position:relative;z-index:2;max-width:580px;margin:0 auto 28px;font-size:16px;}
-  .band .btn{position:relative;z-index:2;}
-  /* footer */
-  footer{background:#040c14;color:#7d97a8;padding:50px 0 30px;font-size:13.5px;border-top:1px solid #0e2232;}
-  footer .cols{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;}
-  footer .brand b{color:#eaf6fb;} footer a{color:#7d97a8;} footer a:hover{color:var(--cyan);}
-  footer .fcol h5{font-family:var(--disp);color:#cfe3ee;font-size:12px;letter-spacing:1px;text-transform:uppercase;margin:0 0 11px;}
-  footer .fcol div{margin-bottom:7px;}
-  .legal{border-top:1px solid #0e2232;margin-top:30px;padding-top:16px;color:#4e6b7c;font-family:var(--mono);font-size:11px;letter-spacing:.2px;}
-  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
-  @media(max-width:720px){.grid2{grid-template-columns:1fr;}}
-  .mbg{position:fixed;inset:0;background:rgba(3,10,18,.8);backdrop-filter:blur(6px);z-index:200;display:none;align-items:center;justify-content:center;padding:20px;}
-  .mbg.open{display:flex;}
-  .modal{background:#0b1f2e;border:1px solid #1d4760;border-radius:16px;max-width:470px;width:100%;padding:30px;box-shadow:0 40px 90px -25px #000;position:relative;max-height:92vh;overflow:auto;}
-  .modal h3{font-family:var(--disp);font-weight:700;font-size:23px;color:#eef7fb;margin:0 0 7px;}
-  .modal .msub{color:#9fb6c6;font-size:13.5px;margin:0 0 18px;line-height:1.55;}
-  .modal label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:#8aa6b6;margin:13px 0 6px;}
-  .modal input{width:100%;background:#071621;border:1px solid #1a3f54;border-radius:9px;padding:11px 13px;color:#eaf6fb;font-size:14px;font-family:var(--body);box-sizing:border-box;}
-  .modal input:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(47,212,238,.12);}
-  .modal .x{position:absolute;top:15px;right:18px;color:#6f93a8;font-size:24px;line-height:1;cursor:pointer;background:none;border:none;}
-  .modal .submit{margin-top:22px;width:100%;justify-content:center;}
-  .modal .contact{margin-top:16px;font-size:12px;color:#7e9aab;text-align:center;}
-  .modal .ok{display:none;text-align:center;padding:26px 0;}
-  .modal .ok .big{font-family:var(--disp);font-weight:700;font-size:22px;color:var(--green);margin-bottom:10px;}
-  .modal .ok p{color:#9fb6c6;font-size:14px;line-height:1.5;margin:0;}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="canonical" href="https://voltiq.africa/">
+  <meta name="robots" content="index,follow">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://voltiq.africa/">
+  <meta property="og:title" content="VoltIQ Africa — Smart Grid Intelligence for Nigerian DisCos">
+  <meta property="og:description" content="Recover revenue lost to electricity theft and prove NERC Band A compliance — from data you already have, nothing installed.">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>VoltIQ Africa — Smart Grid Intelligence for Nigerian DisCos</title>
+  <meta name="description" content="Recover lost revenue and prove NERC Band A compliance. VoltIQ turns your existing data into regulator-ready evidence and recoverable revenue — nothing installed, no live access." />
+  <style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter,system-ui,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-x-0{left:0;right:0}.bottom-0{bottom:0}.top-0{top:0}.top-2{top:.5rem}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:.25rem}.mb-10{margin-bottom:2.5rem}.mb-12{margin-bottom:3rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.mt-0\.5{margin-top:.125rem}.mt-1\.5{margin-top:.375rem}.mt-5{margin-top:1.25rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.hidden{display:none}.h-1\.5{height:.375rem}.h-14{height:3.5rem}.h-2{height:.5rem}.h-2\.5{height:.625rem}.h-28{height:7rem}.h-3{height:.75rem}.h-3\.5{height:.875rem}.h-4{height:1rem}.h-6{height:1.5rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-9{height:2.25rem}.w-1\.5{width:.375rem}.w-12{width:3rem}.w-2{width:.5rem}.w-2\.5{width:.625rem}.w-3{width:.75rem}.w-3\.5{width:.875rem}.w-4{width:1rem}.w-6{width:1.5rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-full{width:100%}.w-px{width:1px}.max-w-2xl{max-width:42rem}.max-w-6xl{max-width:72rem}.max-w-md{max-width:28rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.flex-shrink-0{flex-shrink:0}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:.375rem}.gap-12{gap:3rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-3\.5{gap:.875rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.gap-7{gap:1.75rem}.gap-x-5{-moz-column-gap:1.25rem;column-gap:1.25rem}.gap-y-1\.5{row-gap:.375rem}.divide-y>:not([hidden])~:not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px*(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px*var(--tw-divide-y-reverse))}.divide-surface-700\/40>:not([hidden])~:not([hidden]){border-color:rgba(39,39,42,.4)}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.rounded{border-radius:.25rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-y{border-top-width:1px}.border-b,.border-y{border-bottom-width:1px}.border-t{border-top-width:1px}.border-t-2{border-top-width:2px}.border-amber-500\/25{border-color:rgba(245,158,11,.25)}.border-rose-500\/20{border-color:rgba(244,63,94,.2)}.border-surface-700\/40{border-color:rgba(39,39,42,.4)}.border-surface-700\/50{border-color:rgba(39,39,42,.5)}.border-surface-700\/60{border-color:rgba(39,39,42,.6)}.border-surface-700\/80{border-color:rgba(39,39,42,.8)}.border-teal-400\/20{border-color:rgba(45,212,191,.2)}.border-teal-400\/25{border-color:rgba(45,212,191,.25)}.border-teal-500\/20{border-color:rgba(20,184,166,.2)}.border-t-amber-500\/50{border-top-color:rgba(245,158,11,.5)}.border-t-rose-500\/40{border-top-color:rgba(244,63,94,.4)}.border-t-teal-500\/60{border-top-color:rgba(20,184,166,.6)}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36/var(--tw-bg-opacity,1))}.bg-amber-400\/15{background-color:rgba(251,191,36,.15)}.bg-amber-400\/80{background-color:rgba(251,191,36,.8)}.bg-emerald-400\/80{background-color:rgba(52,211,153,.8)}.bg-red-400\/80{background-color:hsla(0,91%,71%,.8)}.bg-rose-400\/15{background-color:rgba(251,113,133,.15)}.bg-surface-800{--tw-bg-opacity:1;background-color:rgb(24 24 27/var(--tw-bg-opacity,1))}.bg-surface-850{--tw-bg-opacity:1;background-color:rgb(17 17 19/var(--tw-bg-opacity,1))}.bg-surface-900\/40{background-color:rgba(12,12,14,.4)}.bg-surface-900\/50{background-color:rgba(12,12,14,.5)}.bg-surface-950\/80{background-color:rgba(9,9,11,.8)}.bg-teal-300{--tw-bg-opacity:1;background-color:rgb(94 234 212/var(--tw-bg-opacity,1))}.bg-teal-300\/80{background-color:rgba(94,234,212,.8)}.bg-teal-400{--tw-bg-opacity:1;background-color:rgb(45 212 191/var(--tw-bg-opacity,1))}.bg-teal-400\/10{background-color:rgba(45,212,191,.1)}.bg-teal-400\/15{background-color:rgba(45,212,191,.15)}.bg-teal-400\/50{background-color:rgba(45,212,191,.5)}.bg-teal-400\/70{background-color:rgba(45,212,191,.7)}.bg-teal-400\/75{background-color:rgba(45,212,191,.75)}.bg-teal-400\/80{background-color:rgba(45,212,191,.8)}.bg-teal-400\/90{background-color:rgba(45,212,191,.9)}.bg-zinc-400\/60{background-color:hsla(240,5%,65%,.6)}.bg-zinc-400\/70{background-color:hsla(240,5%,65%,.7)}.bg-zinc-500{--tw-bg-opacity:1;background-color:rgb(113 113 122/var(--tw-bg-opacity,1))}.bg-zinc-500\/15{background-color:hsla(240,4%,46%,.15)}.bg-zinc-500\/70{background-color:hsla(240,4%,46%,.7)}.bg-zinc-500\/80{background-color:hsla(240,4%,46%,.8)}.bg-zinc-500\/90{background-color:hsla(240,4%,46%,.9)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right,var(--tw-gradient-stops))}.from-teal-400{--tw-gradient-from:#2dd4bf var(--tw-gradient-from-position);--tw-gradient-to:rgba(45,212,191,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.to-emerald-500{--tw-gradient-to:#10b981 var(--tw-gradient-to-position)}.p-0{padding:0}.p-3{padding:.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-20{padding-top:5rem;padding-bottom:5rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-16{padding-bottom:4rem}.pt-28{padding-top:7rem}.pt-4{padding-top:1rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[12px\]{font-size:12px}.text-\[13px\]{font-size:13px}.text-\[14px\]{font-size:14px}.text-\[15px\]{font-size:15px}.text-\[16px\]{font-size:16px}.text-\[2\.5rem\]{font-size:2.5rem}.text-\[9px\]{font-size:9px}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-\[1\.15\]{line-height:1.15}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-.025em}.tracking-wide{letter-spacing:.025em}.tracking-wider{letter-spacing:.05em}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77/var(--tw-text-opacity,1))}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36/var(--tw-text-opacity,1))}.text-amber-400\/70{color:rgba(251,191,36,.7)}.text-amber-400\/90{color:rgba(251,191,36,.9)}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153/var(--tw-text-opacity,1))}.text-rose-300{--tw-text-opacity:1;color:rgb(253 164 175/var(--tw-text-opacity,1))}.text-rose-400{--tw-text-opacity:1;color:rgb(251 113 133/var(--tw-text-opacity,1))}.text-rose-400\/70{color:rgba(251,113,133,.7)}.text-sky-400{--tw-text-opacity:1;color:rgb(56 189 248/var(--tw-text-opacity,1))}.text-surface-950{--tw-text-opacity:1;color:rgb(9 9 11/var(--tw-text-opacity,1))}.text-teal-300{--tw-text-opacity:1;color:rgb(94 234 212/var(--tw-text-opacity,1))}.text-teal-400{--tw-text-opacity:1;color:rgb(45 212 191/var(--tw-text-opacity,1))}.text-teal-400\/80{color:rgba(45,212,191,.8)}.text-teal-500{--tw-text-opacity:1;color:rgb(20 184 166/var(--tw-text-opacity,1))}.text-violet-400{--tw-text-opacity:1;color:rgb(167 139 250/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.text-zinc-200{--tw-text-opacity:1;color:rgb(228 228 231/var(--tw-text-opacity,1))}.text-zinc-300{--tw-text-opacity:1;color:rgb(212 212 216/var(--tw-text-opacity,1))}.text-zinc-400{--tw-text-opacity:1;color:rgb(161 161 170/var(--tw-text-opacity,1))}.text-zinc-500{--tw-text-opacity:1;color:rgb(113 113 122/var(--tw-text-opacity,1))}.text-zinc-600{--tw-text-opacity:1;color:rgb(82 82 91/var(--tw-text-opacity,1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-2xl,.shadow-sm{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.shadow-black\/50{--tw-shadow-color:rgba(0,0,0,.5);--tw-shadow:var(--tw-shadow-colored)}.shadow-teal-500\/20{--tw-shadow-color:rgba(20,184,166,.2);--tw-shadow:var(--tw-shadow-colored)}.outline{outline-style:solid}.backdrop-blur-xl{--tw-backdrop-blur:blur(24px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.hover\:text-zinc-300:hover{--tw-text-opacity:1;color:rgb(212 212 216/var(--tw-text-opacity,1))}@media (min-width:640px){.sm\:block{display:block}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:py-24{padding-top:6rem;padding-bottom:6rem}.sm\:pb-20{padding-bottom:5rem}.sm\:pt-32{padding-top:8rem}.sm\:text-left{text-align:left}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-\[2\.75rem\]{font-size:2.75rem}}@media (min-width:768px){.md\:flex{display:flex}.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.md\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}}@media (min-width:1024px){.lg\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.lg\:gap-16{gap:4rem}}</style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: #09090B;
+      color: #A1A1AA;
+    }
 
-  /* v7: interactive sample panels */
-  .samplechip{display:inline-block;font-family:var(--mono);font-size:8.5px;letter-spacing:.8px;text-transform:uppercase;color:var(--orange2);border:1px solid #5c3a20;background:rgba(242,121,43,.08);border-radius:5px;padding:2px 7px;margin-left:8px;}
-  .tabs{display:flex;gap:6px;margin:0 0 12px;}
-  .tab{font-family:var(--mono);font-size:10px;letter-spacing:.4px;color:#8fabbd;background:transparent;border:1px solid transparent;border-radius:6px;padding:5px 10px;cursor:pointer;}
-  .tab:hover{color:#fff;}
-  .tab.on{color:var(--cyan);border-color:var(--cyandim);background:rgba(47,212,238,.1);}
-  .barrow{cursor:pointer;}
-  .barrow .bw{flex:1;}
-  .barrow .rk{font-family:var(--mono);font-size:8.5px;color:#8fabbd;width:60px;text-align:right;}
-  .barrow:hover .nm,.barrow:hover .rk{color:#fff;}
-  .readout{margin-top:9px;padding-top:9px;border-top:1px solid #12293a;font-family:var(--mono);font-size:9px;color:#6f93a8;display:flex;justify-content:space-between;gap:10px;min-height:22px;}
-  .readout b{color:#cfe3ee;font-weight:600;}
-  .fine{font-family:var(--mono);font-size:10px;color:#58798c;letter-spacing:.2px;margin-top:14px;}
-  .simtop{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:26px;}
-  .seg{display:inline-flex;padding:5px;border:1px solid #16344a;border-radius:11px;background:#07192699;}
-  .seg button{font-family:var(--mono);font-size:11.5px;font-weight:600;color:#8fabbd;background:transparent;border:1px solid transparent;border-radius:8px;padding:10px 16px;cursor:pointer;}
-  .seg button.on{color:#042029;background:var(--cyan);}
-  .seg button.on.raw{color:#ffb4a6;background:rgba(255,106,82,.16);border-color:#6b2f26;}
-  .sim{background:linear-gradient(165deg,#0b1f2e,#081826);border:1px solid #1c4157;border-radius:16px;overflow:hidden;}
-  .simbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:13px 18px;background:#06121c;border-bottom:1px solid #12293a;}
-  .simbar .fn{font-family:var(--mono);font-size:11.5px;color:#cfe3ee;}
-  .simbar .dots span{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:#294c63;}
-  .badge{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.3px;border-radius:999px;padding:5px 12px;border:1px solid;}
-  .badge.warn{color:#ffd08a;background:rgba(245,176,65,.12);border-color:#6b4d1c;}
-  .badge.bad{color:#ff9c8a;background:rgba(255,106,82,.12);border-color:#6b2f26;}
-  .simbody{padding:24px;}
-  .simgrid{display:grid;grid-template-columns:1.7fr 1fr;gap:22px;align-items:start;}
-  @media(max-width:900px){.simgrid{grid-template-columns:1fr;}}
-  pre.raw{margin:0;overflow-x:auto;font-family:var(--mono);font-size:12px;line-height:1.7;color:#b9ccd8;background:#050d15;padding:20px;border-radius:10px;}
-  pre.raw .e{color:#ff8f7e;background:rgba(255,106,82,.14);padding:0 4px;border-radius:3px;}
-  pre.raw .c{color:#58798c;}
-  pre.raw .r{color:#ffd08a;font-weight:600;}
-  table.aud{width:100%;border-collapse:collapse;font-size:13px;}
-  table.aud th{text-align:left;font-family:var(--mono);font-size:9.5px;letter-spacing:.5px;text-transform:uppercase;color:#6f93a8;padding:0 10px 10px 0;border-bottom:1px solid #16344a;font-weight:500;}
-  table.aud td{padding:13px 10px 13px 0;border-bottom:1px solid #102838;color:#d8e6ef;}
-  table.aud td.m{font-family:var(--mono);font-size:12px;}
-  .st{font-family:var(--mono);font-size:10.5px;font-weight:600;padding:3px 9px;border-radius:5px;white-space:nowrap;}
-  .st.ok{color:var(--green);background:rgba(47,207,134,.12);}
-  .st.no{color:#ff9c8a;background:rgba(255,106,82,.12);}
-  .st.rv{color:#ffd08a;background:rgba(245,176,65,.12);}
-  .evbox{background:rgba(5,20,31,.8);border:1px solid #1a4a5e;border-radius:12px;padding:18px;}
-  .evbox h4{font-family:var(--mono);font-size:10.5px;letter-spacing:1px;text-transform:uppercase;color:var(--cyan);margin:0 0 10px;font-weight:600;}
-  .evbox p{font-size:13px;color:#a7bccb;line-height:1.55;margin:0 0 14px;}
-  .evbox .btn{width:100%;justify-content:center;padding:12px 16px;font-size:12px;}
-</style></head><body>
+    .card {
+      background: #111113;
+      border: 1px solid #27272A;
+      border-radius: 12px;
+    }
 
-<nav><div class="in">
-  <a class="brand" href="#top"><svg viewBox="0 0 100 100"><polygon points="50,4 91,27 91,73 50,96 9,73 9,27" fill="none" stroke="#2fd4ee" stroke-width="6"/><polygon points="56,20 34,54 48,54 44,80 68,42 53,42" fill="#F2792B"/></svg><b>VOLT<span class="c">IQ</span> <span class="o">AFRICA</span></b></a>
-  <div class="links">
-    <a href="#what">What it does</a><a href="#sample">Sample audit</a><a href="#why">Why VoltIQ</a><a href="#security">Security</a>
-    <a href="https://app.voltiqafrica.com" target="_blank" rel="noopener">Live demo</a>
-    <a class="login" href="#" onclick="openAudit();return false;">Request a pilot</a>
-  </div>
-</div></nav>
+    .card-hover {
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .card-hover:hover {
+      border-color: #3F3F46;
+      background: #141416;
+    }
 
-<div class="hero" id="top">
-  <div class="aurora a"></div><div class="aurora b"></div><div class="aurora c"></div><div class="circuit"></div>
-  <div class="in">
-    <div>
-      <span class="eyebrow"><span class="dot"></span>Smart Grid Intelligence · Built for Nigeria</span>
-      <h1>Recover the revenue your grid is losing — and <span class="c">prove</span> your NERC Band&nbsp;A compliance.</h1>
-      <p class="sub">VoltIQ Africa turns the data your Distribution Company already produces into recovered revenue and regulator-ready compliance evidence — nothing installed, and no access to anything live.</p>
-      <div class="cta">
-        <a class="btn primary" href="#" onclick="openAudit();return false;">Request a 45-day pilot</a>
-        <a class="btn ghost" href="#what">How it works →</a>
-      </div>
-      <div class="mini"><span><b>✓</b> NOTHING INSTALLED</span><span><b>✓</b> NO LIVE ACCESS</span><span><b>✓</b> NDPA 2023</span></div>
-      <div class="fine">Panel on the right shows fictional sample data, not a real DisCo.</div>
-    </div>
+    .btn-primary {
+      background: linear-gradient(135deg, #2DD4BF 0%, #14B8A6 100%);
+      color: #042F2E;
+      font-weight: 600;
+      border-radius: 8px;
+      transition: all 0.15s ease;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #5EEAD4 0%, #2DD4BF 100%);
+      box-shadow: 0 4px 12px -2px rgba(45, 212, 191, 0.35);
+    }
 
-    <div class="mock">
-      <div class="hud">
-        <span class="hcorner tr"></span><span class="hcorner bl"></span><div class="scan"></div>
-        <div class="htop"><span class="d c"></span><span class="d o"></span><span class="d"></span><span>VOLTIQ // NERC_AUDIT<span class="samplechip">Illustrative sample</span></span></div>
-        <div class="tabs" role="tablist">
-          <button class="tab on" id="tab-all" onclick="setView('all')">All bands</button>
-          <button class="tab" id="tab-bandA" onclick="setView('bandA')">Band A (20h)</button>
+    .btn-secondary {
+      background: transparent;
+      border: 1px solid #3F3F46;
+      color: #E4E4E7;
+      font-weight: 500;
+      border-radius: 8px;
+      transition: all 0.15s ease;
+    }
+    .btn-secondary:hover {
+      background: #18181B;
+      border-color: #52525B;
+    }
+
+    .metric-value {
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+
+    .bubble {
+      border-radius: 50%;
+      position: absolute;
+      opacity: 0.9;
+      transition: transform 0.2s ease;
+    }
+    .bubble:hover {
+      transform: scale(1.15);
+      opacity: 1;
+    }
+
+    .mbg{position:fixed;inset:0;background:rgba(3,6,10,.82);backdrop-filter:blur(6px);z-index:200;display:none;align-items:center;justify-content:center;padding:20px;}
+    .mbg.open{display:flex;}
+    .modal{background:#111113;border:1px solid #3F3F46;border-radius:16px;max-width:470px;width:100%;max-height:92vh;overflow:auto;padding:28px;box-shadow:0 40px 90px -25px #000;position:relative;}
+    .modal h3{font-weight:600;font-size:21px;color:#fff;margin:0 0 6px;letter-spacing:-.01em;}
+    .modal .msub{color:#A1A1AA;font-size:13.5px;margin:0 0 14px;line-height:1.55;}
+    .modal label{display:block;font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:#71717A;margin:13px 0 6px;font-weight:500;}
+    .modal input{width:100%;background:#09090B;border:1px solid #3F3F46;border-radius:9px;padding:10px 12px;color:#F4F4F5;font-size:14px;font-family:inherit;box-sizing:border-box;}
+    .modal input:focus{outline:none;border-color:#2DD4BF;box-shadow:0 0 0 3px rgba(45,212,191,.15);}
+    .modal .x{position:absolute;top:14px;right:18px;color:#71717A;font-size:24px;line-height:1;cursor:pointer;background:none;border:none;}
+    .modal .submit{margin-top:22px;width:100%;padding:11px 16px;font-size:14px;cursor:pointer;border:0;}
+    .modal .contact{margin-top:16px;font-size:12px;color:#71717A;text-align:center;}
+    .modal .ok{display:none;text-align:center;padding:26px 0;}
+    .modal .ok .big{font-weight:600;font-size:21px;color:#5EEAD4;margin-bottom:10px;}
+    .modal .ok p{color:#A1A1AA;font-size:14px;line-height:1.5;margin:0;}
+    button.btn-primary,button.btn-secondary{cursor:pointer;border:0;font-family:inherit;}
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid #2DD4BF;
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- Navigation -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-surface-950/80 backdrop-blur-xl border-b border-surface-700/60">
+    <div class="max-w-6xl mx-auto px-5 sm:px-6 h-14 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2.5">
+        <div class="w-7 h-7 rounded-md bg-gradient-to-br from-teal-400 to-emerald-500 flex items-center justify-center shadow-sm shadow-teal-500/20">
+          <svg class="w-3.5 h-3.5 text-surface-950" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
         </div>
-        <div class="pbody">
-          <div class="cell gaugebox">
-            <svg viewBox="0 0 120 120">
-              <circle cx="60" cy="60" r="50" fill="none" stroke="#143247" stroke-width="10"/>
-              <circle id="g-ring" cx="60" cy="60" r="50" fill="none" stroke="#2fd4ee" stroke-width="10" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="6" transform="rotate(-90 60 60)" style="filter:drop-shadow(0 0 5px rgba(47,212,238,.8));transition:stroke-dashoffset .5s ease"/>
-              <text id="g-pct" x="60" y="58" text-anchor="middle" font-family="Chakra Petch,Arial" font-size="25" font-weight="700" fill="#eaf6fb">98%</text>
-              <text x="60" y="76" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7.5" fill="#6f93a8" letter-spacing="1">COMPLIANT</text>
-            </svg>
-            <div class="gl" id="g-cap">scored feeders<br>meet their band</div>
+        <span class="font-semibold text-white text-[15px] tracking-tight">VoltIQ <span class="text-zinc-500 font-medium">Africa</span></span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-[13px] text-zinc-400">
+        <a href="#what-it-does" class="hover:text-white transition">Product</a>
+        <a href="#sample" class="hover:text-white transition">Sample</a>
+        <a href="#why" class="hover:text-white transition">Why VoltIQ</a>
+        <a href="#security" class="hover:text-white transition">Security</a>
+        <a href="https://app.voltiqafrica.com" target="_blank" rel="noopener" class="hover:text-white transition">Live demo</a>
+      </nav>
+
+      <button type="button" onclick="openAudit()" class="btn-primary text-[13px] px-3.5 py-1.5">
+        Request Pilot
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="pt-28 pb-16 sm:pt-32 sm:pb-20">
+    <div class="max-w-6xl mx-auto px-5 sm:px-6">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
+        
+        <!-- Left content -->
+        <div class="pt-4">
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-teal-400/10 border border-teal-400/25 text-teal-300 text-xs font-medium mb-5">
+            <span class="w-1.5 h-1.5 rounded-full bg-teal-400"></span>
+            Smart Grid Intelligence · Nigeria
           </div>
-          <div class="tiles">
-            <div class="cell t"><div class="v" id="k-aud">42</div><div class="l">Feeders audited</div></div>
-            <div class="cell t"><div class="v ok" id="k-ok">41</div><div class="l">Complied</div></div>
-            <div class="cell t"><div class="v bad" id="k-bad">1</div><div class="l">Below band</div></div>
-            <div class="cell t"><div class="v cy" id="k-rv">7</div><div class="l">Held for review</div></div>
+
+          <h1 class="text-[2.5rem] sm:text-[2.75rem] font-semibold text-white leading-[1.15] tracking-tight mb-5">
+            Recover lost grid revenue and prove <span class="text-teal-300">NERC Band A</span> compliance
+          </h1>
+
+          <p class="text-[16px] text-zinc-400 leading-relaxed mb-8 max-w-md">
+            VoltIQ turns the data your DisCo already produces into recovered revenue and regulator-ready evidence — nothing installed, no live systems touched.
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-3 mb-8">
+            <button type="button" onclick="openAudit()" class="btn-primary inline-flex items-center justify-center gap-2 px-5 py-2.5 text-[14px]">
+              Request a 45-day Pilot
+            </button>
+            <a href="#what-it-does" class="btn-secondary inline-flex items-center justify-center gap-2 px-5 py-2.5 text-[14px]">
+              See how it works
+            </a>
+          </div>
+
+          <div class="flex flex-wrap gap-x-5 gap-y-1.5 text-[13px] text-zinc-500">
+            <span class="flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5 text-teal-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              Nothing installed
+            </span>
+            <span class="flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5 text-teal-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              No live access
+            </span>
+            <span class="flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5 text-teal-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              NDPA 2023
+            </span>
           </div>
         </div>
-        <div class="cell bars">
-          <div class="bt"><span>REVENUE AT RISK // BY FEEDER</span><b id="b-tot">&#8358;1.68BN/MO</b></div>
-          <div id="bars"></div>
-          <div class="readout"><span id="ro-name">Hover or tap a feeder to inspect</span><b id="ro-val"></b></div>
-        </div>
-      </div>
-      <div class="float one"><div class="ring" style="background:var(--cyan);box-shadow:0 0 14px -2px var(--cyan)">✓</div><div><div class="ft">Unreadable hours</div><div class="fl">HELD FOR REVIEW, NOT GUESSED</div></div></div>
-      <div class="float two"><div class="ring" style="background:var(--orange);box-shadow:0 0 14px -2px var(--orange);color:#fff">₦</div><div><div class="ft">Revenue-at-risk</div><div class="fl">ESTIMATED PER FEEDER</div></div></div>
-    </div>
-  </div>
-</div>
 
-<div class="strip"><div class="in">
-  <div class="stat"><div class="v"><span class="o">20</span>h</div><div class="l">Band A mandate</div></div>
-  <div class="stat"><div class="v"><span class="c">5</span></div><div class="l">Bands audited A–E</div></div>
-  <div class="stat"><div class="v">5–7</div><div class="l">Day turnaround</div></div>
-  <div class="stat"><div class="v">0</div><div class="l">Live systems touched</div></div>
-</div></div>
-
-<section id="what"><div class="wrap">
-  <div class="kick">What VoltIQ does</div>
-  <h2>Three engines, one data export</h2>
-  <p class="lead">You share historical exports — feeder availability sheets, billing and vending records. VoltIQ does the rest, and gives you numbers your team can verify.</p>
-  <div class="grid3">
-    <div class="card"><span class="hcorner bl"></span>
-      <div class="ic c1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
-      <h3>NERC Band A Compliance</h3>
-      <p>Reads your availability template, measures each feeder's supply hours against its band's requirement, separates genuine faults from unreadable data, and produces a NERC-ready evidence pack.</p>
-      <span class="tagnew">Now live</span>
-    </div>
-    <div class="card"><span class="hcorner bl"></span>
-      <div class="ic c2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
-      <h3>Theft &amp; Loss Detection</h3>
-      <p>Flags meters and feeders whose behaviour is consistent with electricity theft or metering loss — as a prioritised review list for your field team to verify. A lead, never an accusation.</p>
-    </div>
-    <div class="card"><span class="hcorner bl"></span>
-      <div class="ic c3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
-      <h3>Revenue at Risk</h3>
-      <p>Converts delivered energy into naira and — once you supply collection figures — estimates the recoverable revenue gap on each feeder. Loss becomes a number your finance team can act on.</p>
-    </div>
-  </div>
-</div></section>
-
-
-<section id="sample" class="sec-alt"><div class="wrap">
-  <div class="simtop">
-    <div style="max-width:640px">
-      <div class="kick">Sample audit</div>
-      <h2 style="margin-bottom:0">See what VoltIQ does with a messy feeder log</h2>
-    </div>
-    <div class="seg" role="tablist">
-      <button id="m-raw" onclick="setSim('raw')">1. Raw export</button>
-      <button id="m-clean" class="on" onclick="setSim('clean')">2. VoltIQ output</button>
-    </div>
-  </div>
-  <div class="sim">
-    <div class="simbar">
-      <div class="dots"><span></span><span></span><span></span><b class="fn" id="sim-fn" style="margin-left:8px;font-weight:500">sample_feeder_audit.json</b></div>
-      <span class="badge warn" id="sim-badge">1 FEEDER HELD FOR REVIEW · NOT SCORED</span>
-    </div>
-    <div class="simbody">
-      <div id="sim-raw" style="display:none">
-<pre class="raw"><span class="c"># Illustrative export, fictional feeder. Unreadable intervals highlighted.</span>
-HOUR,FEEDER,BAND,MW
-01:00,FDR_SAMPLE_01,A,14.2
-02:00,FDR_SAMPLE_01,A,<span class="e">NULL</span>
-03:00,FDR_SAMPLE_01,A,<span class="e">#REF!</span>
-04:00,FDR_SAMPLE_01,A,<span class="e">NULL</span>
-05:00,FDR_SAMPLE_01,A,15.8
-06:00,FDR_SAMPLE_01,A,F/O
-...
-<span class="r">[RESULT] 18 supplied hours + 3 unreadable intervals: cannot say whether the feeder meets 20h</span></pre>
-      </div>
-      <div id="sim-clean">
-        <div class="simgrid">
-          <div style="overflow-x:auto">
-            <table class="aud">
-              <thead><tr><th>Feeder</th><th>Verified supply</th><th>Unreadable</th><th>Required</th><th>VoltIQ status</th></tr></thead>
-              <tbody>
-                <tr><td class="m">FDR_SAMPLE_01</td><td class="m">18 h</td><td class="m">3 h</td><td class="m">20 h</td><td><span class="st rv">HELD FOR REVIEW</span></td></tr>
-                <tr><td class="m">FDR_SAMPLE_02</td><td class="m">22 h</td><td class="m">0 h</td><td class="m">20 h</td><td><span class="st ok">COMPLIED</span></td></tr>
-                <tr><td class="m">FDR_SAMPLE_03</td><td class="m">19 h</td><td class="m">0 h</td><td class="m">20 h</td><td><span class="st no">BELOW BAND</span></td></tr>
-                <tr><td class="m">FDR_SAMPLE_04</td><td class="m">24 h</td><td class="m">0 h</td><td class="m">20 h</td><td><span class="st ok">COMPLIED</span></td></tr>
-              </tbody>
-            </table>
+        <!-- Right: Dashboard Mock -->
+        <div class="card p-0 overflow-hidden shadow-2xl shadow-black/50">
+          <!-- Window chrome -->
+          <div class="flex items-center gap-2 px-4 py-3 border-b border-surface-700/80 bg-surface-850">
+            <div class="flex gap-1.5">
+              <div class="w-2.5 h-2.5 rounded-full bg-red-400/80"></div>
+              <div class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></div>
+              <div class="w-2.5 h-2.5 rounded-full bg-emerald-400/80"></div>
+            </div>
+            <div class="flex-1 text-center">
+              <span class="text-[11px] text-zinc-500 font-medium">VoltIQ · NERC Audit</span>
+            </div>
+            <div class="w-12"></div>
           </div>
-          <div class="evbox">
-            <h4>No guessing</h4>
-            <p>Feeder 01 has three unreadable intervals, so VoltIQ does not score it. It lists the exact hours, and your team confirms them against the incomer or SCADA log before any figure goes to NERC.</p>
-            <a class="btn primary" href="#" onclick="openAudit();return false;">Run this on your data</a>
+
+          <div class="p-5">
+            <!-- Header row -->
+            <div class="flex items-center justify-between mb-5">
+              <div class="flex items-center gap-2">
+                <span class="text-[13px] font-medium text-white">Feeder Compliance</span>
+                <span class="text-[11px] text-zinc-500">42 feeders · Band A</span>
+              </div>
+              <span class="text-[10px] uppercase tracking-wider text-zinc-500 bg-surface-800 px-2 py-0.5 rounded">Illustrative</span>
+            </div>
+
+            <!-- Metric cards with color -->
+            <div class="grid grid-cols-4 gap-3 mb-6">
+              <div class="bg-surface-850 rounded-lg p-3 border border-teal-500/20">
+                <div class="text-[11px] text-zinc-500 mb-1">Compliance</div>
+                <div class="text-xl font-semibold text-teal-300 metric-value">98%</div>
+                <div class="text-[10px] text-teal-400/80 mt-0.5">+2% vs last</div>
+              </div>
+              <div class="bg-surface-850 rounded-lg p-3 border border-surface-700/60">
+                <div class="text-[11px] text-zinc-500 mb-1">Audited</div>
+                <div class="text-xl font-semibold text-white metric-value">42</div>
+                <div class="text-[10px] text-zinc-500 mt-0.5">feeders</div>
+              </div>
+              <div class="bg-surface-850 rounded-lg p-3 border border-amber-500/25">
+                <div class="text-[11px] text-zinc-500 mb-1">Below band</div>
+                <div class="text-xl font-semibold text-amber-400 metric-value">1</div>
+                <div class="text-[10px] text-amber-400/70 mt-0.5">needs review</div>
+              </div>
+              <div class="bg-surface-850 rounded-lg p-3 border border-rose-500/20">
+                <div class="text-[11px] text-zinc-500 mb-1">At risk</div>
+                <div class="text-xl font-semibold text-rose-300 metric-value">₦1.68B</div>
+                <div class="text-[10px] text-rose-400/70 mt-0.5">per month</div>
+              </div>
+            </div>
+
+            <!-- Beeswarm visualization -->
+            <div class="mb-5">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-[12px] text-zinc-400">Supply hours distribution</span>
+                <span class="text-[11px] text-teal-400/80">Band A threshold: 20h</span>
+              </div>
+              <div class="relative h-28 bg-surface-850 rounded-lg border border-surface-700/50 overflow-hidden">
+                <!-- Threshold line -->
+                <div class="absolute top-0 bottom-0 w-px bg-teal-400/50" style="left: 71.4%"></div>
+                <div class="absolute top-2 text-[9px] text-teal-400/80 font-medium" style="left: 72.4%">20h</div>
+                
+                <!-- Complied (teal) -->
+                <div class="bubble bg-teal-400 w-3 h-3" style="left: 78%; top: 35%"></div>
+                <div class="bubble bg-teal-400/80 w-4 h-4" style="left: 82%; top: 50%"></div>
+                <div class="bubble bg-teal-300 w-2.5 h-2.5" style="left: 88%; top: 28%"></div>
+                <div class="bubble bg-teal-400/70 w-3.5 h-3.5" style="left: 75%; top: 60%"></div>
+                <div class="bubble bg-teal-400 w-3 h-3" style="left: 91%; top: 45%"></div>
+                <div class="bubble bg-teal-300/80 w-2 h-2" style="left: 74%; top: 40%"></div>
+                <div class="bubble bg-teal-400/90 w-3.5 h-3.5" style="left: 85%; top: 65%"></div>
+                <div class="bubble bg-teal-300 w-2.5 h-2.5" style="left: 95%; top: 32%"></div>
+                <div class="bubble bg-teal-400/75 w-3 h-3" style="left: 76%; top: 22%"></div>
+                <div class="bubble bg-teal-400 w-4 h-4" style="left: 80%; top: 18%"></div>
+                
+                <!-- Below threshold (amber) -->
+                <div class="bubble bg-amber-400 w-3.5 h-3.5" style="left: 64%; top: 48%"></div>
+                
+                <!-- Held for review (zinc/slate) -->
+                <div class="bubble bg-zinc-500 w-3 h-3" style="left: 42%; top: 40%"></div>
+                <div class="bubble bg-zinc-500/80 w-2.5 h-2.5" style="left: 38%; top: 55%"></div>
+                <div class="bubble bg-zinc-400/70 w-2 h-2" style="left: 45%; top: 30%"></div>
+                <div class="bubble bg-zinc-500/90 w-3 h-3" style="left: 35%; top: 50%"></div>
+                <div class="bubble bg-zinc-500/70 w-2.5 h-2.5" style="left: 48%; top: 62%"></div>
+                <div class="bubble bg-zinc-400/60 w-2 h-2" style="left: 30%; top: 38%"></div>
+                <div class="bubble bg-zinc-500/80 w-3 h-3" style="left: 52%; top: 25%"></div>
+              </div>
+              <div class="relative h-4 mt-1.5 text-[10px] text-zinc-600">
+                <span style="position:absolute;left:0">10h</span>
+                <span style="position:absolute;left:35.7%;transform:translateX(-50%)">15h</span>
+                <span class="text-teal-500" style="position:absolute;left:71.4%;transform:translateX(-50%)">20h</span>
+                <span style="position:absolute;right:0">24h</span>
+              </div>
+            </div>
+
+            <!-- Mini table -->
+            <div class="border border-surface-700/60 rounded-lg overflow-hidden">
+              <div class="grid grid-cols-4 gap-2 px-3 py-2 bg-surface-850 text-[10px] text-zinc-500 uppercase tracking-wider border-b border-surface-700/60">
+                <div>Feeder</div>
+                <div>Hours</div>
+                <div>Status</div>
+                <div class="text-right">Risk</div>
+              </div>
+              <div class="divide-y divide-surface-700/40 text-[12px]">
+                <div class="grid grid-cols-4 gap-2 px-3 py-2 items-center">
+                  <div class="text-zinc-200 font-medium">FDR_A</div>
+                  <div class="text-zinc-400">22h</div>
+                  <div><span class="text-teal-300 bg-teal-400/15 px-1.5 py-0.5 rounded text-[10px] font-medium">Complied</span></div>
+                  <div class="text-right text-zinc-400">₦640M</div>
+                </div>
+                <div class="grid grid-cols-4 gap-2 px-3 py-2 items-center">
+                  <div class="text-zinc-200 font-medium">FDR_B</div>
+                  <div class="text-zinc-400">19h</div>
+                  <div><span class="text-amber-300 bg-amber-400/15 px-1.5 py-0.5 rounded text-[10px] font-medium">Below</span></div>
+                  <div class="text-right text-amber-400/90">₦490M</div>
+                </div>
+                <div class="grid grid-cols-4 gap-2 px-3 py-2 items-center">
+                  <div class="text-zinc-200 font-medium">FDR_C</div>
+                  <div class="text-zinc-400">18h*</div>
+                  <div><span class="text-zinc-400 bg-zinc-500/15 px-1.5 py-0.5 rounded text-[10px] font-medium">Held</span></div>
+                  <div class="text-right text-zinc-400">₦330M</div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </div>
-  </div>
-  <div class="fine">All feeders and figures above are fictional, shown to illustrate the output format.</div>
-</div></section>
+  </section>
 
-<section id="recover"><div class="wrap">
-  <div class="kick">New — from flag to field to proof</div>
-  <h2>Detection is half the job. We help you recover it.</h2>
-  <p class="lead">VoltIQ now closes the loop: a flagged transformer becomes a GPS-verified field visit, and that visit becomes a recovery figure your finance team can stand behind.</p>
-  <div class="grid3">
-    <div class="card"><span class="hcorner bl"></span>
-      <div class="ic c2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h8l-2 8 10-12h-8z"/></svg></div>
-      <h3>Ghost-Load Engine</h3>
-      <p>Balances the energy delivered into each distribution transformer against what's billed beneath it, and pinpoints the ones leaking power — ranked hotspots flagged for verification, never a blind accusation.</p>
-      <span class="tagnew">New</span>
+  <!-- Stats -->
+  <section class="border-y border-surface-700/50">
+    <div class="max-w-6xl mx-auto px-5 sm:px-6 py-6 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+      <div>
+        <div class="text-2xl font-semibold text-teal-300 metric-value">20h</div>
+        <div class="text-xs text-zinc-500 mt-0.5">Band A mandate</div>
+      </div>
+      <div>
+        <div class="text-2xl font-semibold text-white metric-value">5</div>
+        <div class="text-xs text-zinc-500 mt-0.5">Bands audited A–E</div>
+      </div>
+      <div>
+        <div class="text-2xl font-semibold text-white metric-value">5–7</div>
+        <div class="text-xs text-zinc-500 mt-0.5">Day turnaround</div>
+      </div>
+      <div>
+        <div class="text-2xl font-semibold text-white metric-value">0</div>
+        <div class="text-xs text-zinc-500 mt-0.5">Live systems touched</div>
+      </div>
     </div>
-    <div class="card"><span class="hcorner bl"></span>
-      <div class="ic c1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
-      <h3>Dispatch Sweep · GPS-verified</h3>
-      <p>Send a sweep straight to your crew's phone. GPS coordinates confirm they're standing at the right transformer before they log the fault and what's recovered — a flag turned into proof, with a location and a timestamp.</p>
-      <span class="tagnew">New</span>
-    </div>
-    <div class="card"><span class="hcorner bl"></span>
-      <div class="ic c3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div>
-      <h3>Recovery Tracking</h3>
-      <p>Tracks the flagged estimate against field-confirmed recovery, side by side, so only verified naira counts. The return you show a DisCo is proven on the ground — not promised on a slide.</p>
-      <span class="tagnew">New</span>
-    </div>
-  </div>
-</div></section>
+  </section>
 
-<section id="field"><div class="wrap">
-  <div class="kick">Built for the field — and the community</div>
-  <h2>Revenue protection that reaches the last mile.</h2>
-  <p class="lead">Loss doesn't only live in spreadsheets — it lives on the ground. VoltIQ meets your field teams and the communities they serve in the language they actually speak.</p>
-  <div class="grid2">
-    <div class="card"><span class="hcorner bl"></span>
-      <div class="ic c1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 0 20 15.3 15.3 0 0 1 0-20z"/></svg></div>
-      <h3>Multilingual by design</h3>
-      <p>Field tools and reports in <b>English, Hausa, Yoruba and Igbo</b> — so your crews and the customers they meet aren't forced to work in a second language, and nothing is lost in translation on the ground.</p>
-    </div>
-    <div class="card"><span class="hcorner bl"></span>
-      <div class="ic c3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
-      <h3>Community Theft Reporting</h3>
-      <p>A public portal where residents flag suspected theft in their own neighbourhood — turning the community into an early-warning network and handing your revenue-protection team leads the data alone would never surface.</p>
-    </div>
-  </div>
-</div></section>
+  <!-- What it does -->
+  <section id="what-it-does" class="py-20 sm:py-24">
+    <div class="max-w-6xl mx-auto px-5 sm:px-6">
+      <div class="max-w-xl mb-12">
+        <p class="text-xs font-medium text-teal-400 mb-2 tracking-wide uppercase">Product</p>
+        <h2 class="text-2xl sm:text-3xl font-semibold text-white tracking-tight mb-3">Three engines, one data export</h2>
+        <p class="text-zinc-400 text-[15px] leading-relaxed">
+          Share historical exports. VoltIQ returns verified numbers your team can act on and take to NERC.
+        </p>
+      </div>
 
-<section id="why" class="sec-alt"><div class="wrap">
-  <div class="kick">Why VoltIQ</div>
-  <h2>Built to be trusted, not just impressive</h2>
-  <p class="lead">Most tools look convincing until real DisCo data breaks them. VoltIQ is designed around the opposite principle.</p>
-  <div class="why">
-    <div class="row"><div class="chk">✓</div><div><h4>It never fakes a verdict</h4><p>Any feeder whose data can't be verified is quarantined for human review — not scored with a guess. The figures you take to NERC reflect only what's real.</p></div></div>
-    <div class="row"><div class="chk">✓</div><div><h4>Nothing installed, nothing live touched</h4><p>You export historical data; we analyse it. No integration project, no IT risk, no disruption to operations.</p></div></div>
-    <div class="row"><div class="chk">✓</div><div><h4>Built for Nigerian data</h4><p>The actual NERC availability template, local fault codes, and the messiness of real reporting — not a foreign tool retrofitted to our grid.</p></div></div>
-    <div class="row"><div class="chk">✓</div><div><h4>Speaks to the regulator and the CFO</h4><p>Compliance evidence on one side, recoverable-revenue figures on the other — the two conversations every DisCo has to win.</p></div></div>
-  </div>
-</div></section>
+      <div class="grid md:grid-cols-3 gap-4">
+        <div class="card card-hover p-5 border-t-2 border-t-teal-500/60">
+          <div class="w-9 h-9 rounded-lg bg-teal-400/15 flex items-center justify-center mb-4">
+            <svg class="w-4.5 h-4.5 text-teal-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <div class="flex items-center gap-2 mb-2">
+            <h3 class="text-[15px] font-semibold text-white">NERC Band A Compliance</h3>
+            <span class="text-[10px] text-teal-300 bg-teal-400/15 px-1.5 py-0.5 rounded font-medium">Live</span>
+          </div>
+          <p class="text-[13px] text-zinc-400 leading-relaxed">
+            Measures each feeder’s supply hours against its band, separates unreadable data, and produces a NERC-ready evidence pack.
+          </p>
+        </div>
 
-<section id="security"><div class="wrap">
-  <div class="kick">Data protection</div>
-  <h2>Your customers' data, treated as a responsibility</h2>
-  <p class="lead">Customer names and addresses are stripped before any file is stored, enforced in two independent layers. Your data is isolated at the database level, handled only for the pilot's purpose under a mutual NDA aligned with the Nigeria Data Protection Act (2023), and returned or deleted at the end. We never connect to your live systems.</p>
-</div></section>
+        <div class="card card-hover p-5 border-t-2 border-t-amber-500/50">
+          <div class="w-9 h-9 rounded-lg bg-amber-400/15 flex items-center justify-center mb-4">
+            <svg class="w-4.5 h-4.5 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+          </div>
+          <h3 class="text-[15px] font-semibold text-white mb-2">Theft & Loss Detection</h3>
+          <p class="text-[13px] text-zinc-400 leading-relaxed">
+            Flags meters and feeders whose behaviour is consistent with theft or metering loss — as a prioritised review list, never an accusation.
+          </p>
+        </div>
 
-<section id="pilot" class="sec-alt"><div class="wrap">
-  <div class="band">
-    <div class="g1"></div><div class="g2"></div>
-    <span class="hcorner" style="top:-1px;left:-1px;border-right:none;border-bottom:none;border-radius:4px 0 0 0;"></span>
-    <span class="hcorner tr"></span><span class="hcorner bl"></span>
-    <span class="hcorner" style="bottom:-1px;right:-1px;border-left:none;border-top:none;border-radius:0 0 4px 0;"></span>
-    <h2>Give us three feeders. We'll show you what's hiding in them.</h2>
-    <p>A no-cost, no-risk 45-day pilot: up to three feeders, your historical data, a prioritised findings report in 5–7 business days — compliance evidence and a revenue-at-risk figure your own team verifies.</p>
-    <a class="btn primary" href="#" onclick="openAudit();return false;">Start a pilot conversation</a>
-  </div>
-</div></section>
+        <div class="card card-hover p-5 border-t-2 border-t-rose-500/40">
+          <div class="w-9 h-9 rounded-lg bg-rose-400/15 flex items-center justify-center mb-4">
+            <svg class="w-4.5 h-4.5 text-rose-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <h3 class="text-[15px] font-semibold text-white mb-2">Revenue at Risk</h3>
+          <p class="text-[13px] text-zinc-400 leading-relaxed">
+            Converts delivered energy into naira and estimates the recoverable gap on each feeder so finance can act on real numbers.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<footer><div class="wrap">
-  <div class="cols">
-    <div class="fcol" style="max-width:300px;">
-      <a class="brand" href="#top" style="margin-bottom:12px;display:inline-flex;"><svg viewBox="0 0 100 100" width="26" height="26"><polygon points="50,4 91,27 91,73 50,96 9,73 9,27" fill="none" stroke="#2fd4ee" stroke-width="6"/><polygon points="56,20 34,54 48,54 44,80 68,42 53,42" fill="#F2792B"/></svg><b style="margin-left:8px;">VOLT<span style="color:#2fd4ee;">IQ</span> <span style="color:#F2792B;">AFRICA</span></b></a>
-      <div style="line-height:1.55;">Smart grid intelligence, loss recovery and NERC compliance for Nigerian Distribution Companies.</div>
+  <!-- Sample -->
+  <section id="sample" class="py-20 sm:py-24 bg-surface-900/50">
+    <div class="max-w-6xl mx-auto px-5 sm:px-6">
+      <div class="max-w-xl mb-10">
+        <p class="text-xs font-medium text-teal-400 mb-2 tracking-wide uppercase">Sample</p>
+        <h2 class="text-2xl sm:text-3xl font-semibold text-white tracking-tight mb-3">What VoltIQ does with messy feeder data</h2>
+        <p class="text-zinc-400 text-[15px]">Raw export → clean, auditable output. No guessing.</p>
+      </div>
+
+      <div class="card overflow-hidden">
+        <div class="px-5 py-3 border-b border-surface-700/60 flex items-center justify-between bg-surface-850">
+          <span class="text-[13px] text-zinc-300 font-medium">sample_feeder_audit.json</span>
+          <span class="text-[11px] text-amber-300 bg-amber-400/15 px-2 py-0.5 rounded font-medium">1 feeder held for review</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-[13px]">
+            <thead>
+              <tr class="text-left text-zinc-500 border-b border-surface-700/50">
+                <th class="px-5 py-2.5 font-medium">Feeder</th>
+                <th class="px-5 py-2.5 font-medium">Verified</th>
+                <th class="px-5 py-2.5 font-medium">Unreadable</th>
+                <th class="px-5 py-2.5 font-medium">Required</th>
+                <th class="px-5 py-2.5 font-medium">Status</th>
+              </tr>
+            </thead>
+            <tbody class="text-zinc-300">
+              <tr class="border-b border-surface-700/40">
+                <td class="px-5 py-2.5 font-medium text-zinc-200">FDR_SAMPLE_01</td>
+                <td class="px-5 py-2.5">18 h</td>
+                <td class="px-5 py-2.5 text-amber-400">3 h</td>
+                <td class="px-5 py-2.5">20 h</td>
+                <td class="px-5 py-2.5"><span class="text-amber-300 bg-amber-400/15 px-2 py-0.5 rounded text-[11px] font-medium">Held for review</span></td>
+              </tr>
+              <tr class="border-b border-surface-700/40">
+                <td class="px-5 py-2.5 font-medium text-zinc-200">FDR_SAMPLE_02</td>
+                <td class="px-5 py-2.5">22 h</td>
+                <td class="px-5 py-2.5">0 h</td>
+                <td class="px-5 py-2.5">20 h</td>
+                <td class="px-5 py-2.5"><span class="text-teal-300 bg-teal-400/15 px-2 py-0.5 rounded text-[11px] font-medium">Complied</span></td>
+              </tr>
+              <tr class="border-b border-surface-700/40">
+                <td class="px-5 py-2.5 font-medium text-zinc-200">FDR_SAMPLE_03</td>
+                <td class="px-5 py-2.5">19 h</td>
+                <td class="px-5 py-2.5">0 h</td>
+                <td class="px-5 py-2.5">20 h</td>
+                <td class="px-5 py-2.5"><span class="text-rose-300 bg-rose-400/15 px-2 py-0.5 rounded text-[11px] font-medium">Below band</span></td>
+              </tr>
+              <tr>
+                <td class="px-5 py-2.5 font-medium text-zinc-200">FDR_SAMPLE_04</td>
+                <td class="px-5 py-2.5">24 h</td>
+                <td class="px-5 py-2.5">0 h</td>
+                <td class="px-5 py-2.5">20 h</td>
+                <td class="px-5 py-2.5"><span class="text-teal-300 bg-teal-400/15 px-2 py-0.5 rounded text-[11px] font-medium">Complied</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="px-5 py-4 bg-surface-850 border-t border-surface-700/50">
+          <p class="text-[13px] text-zinc-400 leading-relaxed max-w-2xl">
+            <strong class="text-zinc-200">No guessing.</strong> Feeder 01 has three unreadable intervals, so VoltIQ does not score it. Your team confirms those hours against the incomer or SCADA log before any figure goes to NERC.
+          </p>
+        </div>
+      </div>
     </div>
-    <div class="fcol"><h5>Product</h5>
-      <div><a href="#what">What it does</a></div><div><a href="#why">Why VoltIQ</a></div><div><a href="#security">Security</a></div><div><a href="#pilot">Request a pilot</a></div>
+  </section>
+
+  <!-- Recovery -->
+  <section class="py-20 sm:py-24">
+    <div class="max-w-6xl mx-auto px-5 sm:px-6">
+      <div class="max-w-xl mb-12">
+        <p class="text-xs font-medium text-teal-400 mb-2 tracking-wide uppercase">New</p>
+        <h2 class="text-2xl sm:text-3xl font-semibold text-white tracking-tight mb-3">From flag to field to proof</h2>
+        <p class="text-zinc-400 text-[15px]">
+          Detection is only half the job. VoltIQ closes the loop with GPS-verified field recovery.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-4">
+        <div class="card card-hover p-5">
+          <div class="text-[11px] text-violet-400 mb-3 font-medium">01 · Ghost-Load</div>
+          <h3 class="text-[15px] font-semibold text-white mb-2">Ghost-Load Engine</h3>
+          <p class="text-[13px] text-zinc-400 leading-relaxed">
+            Balances energy delivered into each transformer against what’s billed beneath it, ranking hotspots for verification.
+          </p>
+        </div>
+        <div class="card card-hover p-5">
+          <div class="text-[11px] text-sky-400 mb-3 font-medium">02 · Dispatch</div>
+          <h3 class="text-[15px] font-semibold text-white mb-2">Dispatch Sweep</h3>
+          <p class="text-[13px] text-zinc-400 leading-relaxed">
+            Send a sweep to your crew’s phone. GPS confirms they are at the right transformer before they log recovery.
+          </p>
+        </div>
+        <div class="card card-hover p-5">
+          <div class="text-[11px] text-emerald-400 mb-3 font-medium">03 · Recovery</div>
+          <h3 class="text-[15px] font-semibold text-white mb-2">Recovery Tracking</h3>
+          <p class="text-[13px] text-zinc-400 leading-relaxed">
+            Tracks flagged estimates against field-confirmed recovery so only verified naira counts.
+          </p>
+        </div>
+      </div>
     </div>
-    <div class="fcol"><h5>Contact</h5>
-      <div><a href="mailto:hassanmomoh@voltiqafrica.com">hassanmomoh@voltiqafrica.com</a></div><div>+234 707 177 7692</div><div>+234 906 533 3989</div>
+  </section>
+
+  <!-- Field -->
+  <section class="py-20 sm:py-24 bg-surface-900/50">
+    <div class="max-w-6xl mx-auto px-5 sm:px-6">
+      <div class="max-w-xl mb-10">
+        <p class="text-xs font-medium text-teal-400 mb-2 tracking-wide uppercase">Field</p>
+        <h2 class="text-2xl sm:text-3xl font-semibold text-white tracking-tight mb-3">Built for the last mile</h2>
+        <p class="text-zinc-400 text-[15px]">
+          Loss lives on the ground. VoltIQ meets field teams and communities in the languages they actually speak.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-4">
+        <div class="card card-hover p-6">
+          <h3 class="text-[16px] font-semibold text-white mb-2">Multilingual by design</h3>
+          <p class="text-[14px] text-zinc-400 leading-relaxed mb-4">
+            Field tools and reports in English, Hausa, Yoruba and Igbo — so nothing is lost in translation on the ground.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-md bg-teal-400/10 border border-teal-400/20 text-[12px] text-teal-300">English</span>
+            <span class="px-2.5 py-1 rounded-md bg-teal-400/10 border border-teal-400/20 text-[12px] text-teal-300">Hausa</span>
+            <span class="px-2.5 py-1 rounded-md bg-teal-400/10 border border-teal-400/20 text-[12px] text-teal-300">Yoruba</span>
+            <span class="px-2.5 py-1 rounded-md bg-teal-400/10 border border-teal-400/20 text-[12px] text-teal-300">Igbo</span>
+          </div>
+        </div>
+        <div class="card card-hover p-6">
+          <h3 class="text-[16px] font-semibold text-white mb-2">Community Theft Reporting</h3>
+          <p class="text-[14px] text-zinc-400 leading-relaxed">
+            Residents flag suspected theft in their neighbourhood, turning the community into an early-warning network for your revenue team.
+          </p>
+        </div>
+      </div>
     </div>
-  </div>
-  <div class="legal">© 2026 VoltIQ Africa Limited (RC 9497459) · Proprietary software and intelligence engine. All rights reserved.<br>All data under mutual NDA &amp; the Nigeria Data Protection Act (2023).</div>
-</div></footer>
+  </section>
+
+  <!-- Why -->
+  <section id="why" class="py-20 sm:py-24">
+    <div class="max-w-6xl mx-auto px-5 sm:px-6">
+      <div class="max-w-xl mb-12">
+        <p class="text-xs font-medium text-teal-400 mb-2 tracking-wide uppercase">Why VoltIQ</p>
+        <h2 class="text-2xl sm:text-3xl font-semibold text-white tracking-tight mb-3">Built to be trusted</h2>
+        <p class="text-zinc-400 text-[15px]">
+          Most tools look convincing until real DisCo data breaks them. VoltIQ is designed the other way around.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div class="flex gap-3.5 p-4 rounded-xl border border-surface-700/60 bg-surface-900/40">
+          <div class="flex-shrink-0 w-8 h-8 rounded-md bg-teal-400/15 flex items-center justify-center mt-0.5">
+            <svg class="w-4 h-4 text-teal-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          </div>
+          <div>
+            <h3 class="text-[14px] font-semibold text-white mb-1">Never fakes a verdict</h3>
+            <p class="text-[13px] text-zinc-400 leading-relaxed">Unverifiable data is held for human review — never scored with a guess.</p>
+          </div>
+        </div>
+        <div class="flex gap-3.5 p-4 rounded-xl border border-surface-700/60 bg-surface-900/40">
+          <div class="flex-shrink-0 w-8 h-8 rounded-md bg-teal-400/15 flex items-center justify-center mt-0.5">
+            <svg class="w-4 h-4 text-teal-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          </div>
+          <div>
+            <h3 class="text-[14px] font-semibold text-white mb-1">Nothing installed</h3>
+            <p class="text-[13px] text-zinc-400 leading-relaxed">You export historical data. No integration, no IT risk, no disruption.</p>
+          </div>
+        </div>
+        <div class="flex gap-3.5 p-4 rounded-xl border border-surface-700/60 bg-surface-900/40">
+          <div class="flex-shrink-0 w-8 h-8 rounded-md bg-teal-400/15 flex items-center justify-center mt-0.5">
+            <svg class="w-4 h-4 text-teal-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          </div>
+          <div>
+            <h3 class="text-[14px] font-semibold text-white mb-1">Built for Nigerian data</h3>
+            <p class="text-[13px] text-zinc-400 leading-relaxed">Actual NERC templates, local fault codes, and the messiness of real reporting.</p>
+          </div>
+        </div>
+        <div class="flex gap-3.5 p-4 rounded-xl border border-surface-700/60 bg-surface-900/40">
+          <div class="flex-shrink-0 w-8 h-8 rounded-md bg-teal-400/15 flex items-center justify-center mt-0.5">
+            <svg class="w-4 h-4 text-teal-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          </div>
+          <div>
+            <h3 class="text-[14px] font-semibold text-white mb-1">Regulator + CFO ready</h3>
+            <p class="text-[13px] text-zinc-400 leading-relaxed">Compliance evidence on one side, recoverable revenue on the other.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Security -->
+  <section id="security" class="py-20 sm:py-24 bg-surface-900/50">
+    <div class="max-w-6xl mx-auto px-5 sm:px-6">
+      <div class="max-w-2xl mx-auto text-center">
+        <p class="text-xs font-medium text-teal-400 mb-2 tracking-wide uppercase">Security</p>
+        <h2 class="text-2xl sm:text-3xl font-semibold text-white tracking-tight mb-4">Your data, treated as a responsibility</h2>
+        <p class="text-zinc-400 text-[15px] leading-relaxed mb-6">
+          Customer names and addresses are stripped before storage. Data is isolated, handled only under NDA aligned with the Nigeria Data Protection Act (2023), and returned or deleted at the end. We never connect to live systems.
+        </p>
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-800 border border-teal-500/20 text-[12px] text-teal-300">
+          <svg class="w-3.5 h-3.5 text-teal-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          NDPA 2023 aligned · Zero live access
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="pilot" class="py-20 sm:py-24">
+    <div class="max-w-2xl mx-auto px-5 sm:px-6 text-center">
+      <h2 class="text-2xl sm:text-3xl font-semibold text-white tracking-tight mb-4">
+        Give us three feeders.<br class="hidden sm:block" /> We’ll show you what’s hiding in them.
+      </h2>
+      <p class="text-zinc-400 text-[15px] leading-relaxed mb-8">
+        No-cost 45-day pilot. Up to three feeders. Prioritised findings in 5–7 business days — compliance evidence and revenue-at-risk figures your team verifies.
+      </p>
+      <button type="button" onclick="openAudit()" class="btn-primary inline-flex items-center gap-2 px-6 py-3 text-[14px]">
+        Request a free 3-feeder audit
+      </button>
+      <p class="mt-5 text-[12px] text-zinc-500">No commitment · Historical data only · Results in 5–7 days</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-surface-700/50 py-8">
+    <div class="max-w-6xl mx-auto px-5 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div class="flex items-center gap-2">
+        <div class="w-6 h-6 rounded bg-gradient-to-br from-teal-400 to-emerald-500 flex items-center justify-center">
+          <svg class="w-3 h-3 text-surface-950" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+        </div>
+        <span class="text-[13px] font-medium text-zinc-300">VoltIQ Africa</span>
+      </div>
+      <p class="text-[12px] text-zinc-500">Smart Grid Intelligence · Built for Nigerian DisCos</p>
+    </div>
+    <div class="max-w-6xl mx-auto px-5 sm:px-6 mt-5 pt-4 border-t border-surface-700/40 text-[11px] text-zinc-600 leading-relaxed text-center sm:text-left">
+      <a href="mailto:hassanmomoh@voltiqafrica.com" class="hover:text-zinc-300">hassanmomoh@voltiqafrica.com</a><br>
+      © 2026 VoltIQ Africa Limited (RC 9497459) · Proprietary software and intelligence engine. All rights reserved.<br>
+      All data under mutual NDA &amp; the Nigeria Data Protection Act (2023).
+    </div>
+  </footer>
+
 
 <div class="mbg" id="auditModal">
-  <div class="modal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="auditTitle">
     <button class="x" onclick="closeAudit()" aria-label="Close">&times;</button>
-    <div class="mform" id="auditForm">
-      <h3>Request a free 3-feeder audit</h3>
+    <div id="auditForm">
+      <h3 id="auditTitle">Request a free 3-feeder audit</h3>
       <p class="msub">No cost, no hardware, no access to your live systems. Share historical data for up to three feeders &mdash; we return a prioritised findings report in 5&ndash;7 business days.</p>
       <form onsubmit="return submitAudit(event)">
         <input type="hidden" name="access_key" value="63bf57a4-abe9-4dce-bb98-bd4963163622">
@@ -474,7 +631,7 @@ HOUR,FEEDER,BAND,MW
         <label>DisCo</label><input name="disco" placeholder="e.g. KAEDCO" required>
         <label>Official email</label><input type="email" name="email" required>
         <label>Phone</label><input name="phone" required>
-        <button class="btn primary submit" type="submit">Request my audit</button>
+        <button class="btn-primary submit" type="submit">Request my audit</button>
       </form>
       <div class="contact">Or reach us directly: hassanmomoh@voltiqafrica.com</div>
     </div>
@@ -501,45 +658,6 @@ async function submitAudit(e){
   return false;
 }
 try{if(new URLSearchParams(location.search).get('audit')==='1'){openAudit();}}catch(e){}
-var VIEWS={
-  all:{pct:98,aud:42,ok:41,bad:1,rv:7,tot:'\u20a61.68BN/MO',rows:[['FEEDER_A',92,'\u20a6640M','Band A \u00b7 33kV \u2014 below band (sample)'],['FEEDER_B',74,'\u20a6490M','Band A \u00b7 33kV \u2014 Band A meters billed at a lower tariff (sample)'],['FEEDER_C',56,'\u20a6330M','Band B \u00b7 11kV \u2014 meter multiplier mismatch (sample)'],['FEEDER_D',41,'\u20a6220M','Band A \u00b7 11kV \u2014 timestamp drift (sample)']]},
-  bandA:{pct:96,aud:28,ok:27,bad:1,rv:4,tot:'\u20a61.35BN/MO',rows:[['FEEDER_A',95,'\u20a6640M','Band A \u00b7 33kV \u2014 below band (sample)'],['FEEDER_B',76,'\u20a6490M','Band A \u00b7 33kV \u2014 tariff gap (sample)'],['FEEDER_D',44,'\u20a6220M','Band A \u00b7 11kV \u2014 timestamp drift (sample)'],['FEEDER_E',6,'\u20a60','Band A \u00b7 33kV \u2014 complied (sample)']]}
-};
-function setView(k){
-  var v=VIEWS[k];
-  document.getElementById('tab-all').className='tab'+(k==='all'?' on':'');
-  document.getElementById('tab-bandA').className='tab'+(k==='bandA'?' on':'');
-  document.getElementById('g-pct').textContent=v.pct+'%';
-  document.getElementById('g-ring').setAttribute('stroke-dashoffset',(314*(1-v.pct/100)).toFixed(1));
-  document.getElementById('k-aud').textContent=v.aud;document.getElementById('k-ok').textContent=v.ok;
-  document.getElementById('k-bad').textContent=v.bad;document.getElementById('k-rv').textContent=v.rv;
-  document.getElementById('b-tot').textContent=v.tot;
-  var box=document.getElementById('bars');box.textContent='';
-  v.rows.forEach(function(r,i){
-    var row=document.createElement('div');row.className='barrow';
-    var nm=document.createElement('span');nm.className='nm';nm.textContent=r[0];
-    var w=document.createElement('div');w.className='bw';
-    var b=document.createElement('div');b.className='bar';b.style.width=r[1]+'%';b.style.animationDelay=(i*0.12)+'s';w.appendChild(b);
-    var rk=document.createElement('span');rk.className='rk';rk.textContent=r[2];
-    row.appendChild(nm);row.appendChild(w);row.appendChild(rk);
-    var show=function(){document.getElementById('ro-name').textContent=r[0]+' \u00b7 '+r[3];document.getElementById('ro-val').textContent=r[2]+'/mo';};
-    row.addEventListener('mouseenter',show);row.addEventListener('click',show);
-    box.appendChild(row);
-  });
-  document.getElementById('ro-name').textContent='Hover or tap a feeder to inspect';document.getElementById('ro-val').textContent='';
-}
-function setSim(m){
-  var raw=m==='raw';
-  document.getElementById('sim-raw').style.display=raw?'block':'none';
-  document.getElementById('sim-clean').style.display=raw?'none':'block';
-  document.getElementById('m-raw').className=raw?'on raw':'';
-  document.getElementById('m-clean').className=raw?'':'on';
-  document.getElementById('sim-fn').textContent=raw?'sample_scada_raw_export.csv':'sample_feeder_audit.json';
-  var bd=document.getElementById('sim-badge');
-  bd.className='badge '+(raw?'bad':'warn');
-  bd.textContent=raw?'3 UNREADABLE INTERVALS':'1 FEEDER HELD FOR REVIEW \u00b7 NOT SCORED';
-}
-setView('all');
-
 </script>
-</body></html>
+</body>
+</html>
